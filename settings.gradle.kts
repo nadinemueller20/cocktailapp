@@ -21,4 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Cocktail Recipes"
 include(":app")
- 
+include(":presentation")
+include(":domain")
+include(":data")
