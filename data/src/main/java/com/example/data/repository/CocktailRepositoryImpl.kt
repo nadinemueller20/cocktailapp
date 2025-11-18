@@ -1,8 +1,9 @@
 package com.example.data.repository
 
 import com.example.domain.repository.CocktailRepository
+import javax.inject.Inject
 
-class CocktailRepositoryImpl : CocktailRepository {
+class CocktailRepositoryImpl @Inject constructor() : CocktailRepository {
     override fun getCocktailData(): String {
         return "CocktailName"
     }
