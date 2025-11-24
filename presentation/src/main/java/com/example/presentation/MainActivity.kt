@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.domain.repository.CocktailRepository
-import com.example.presentation.ui.demo.DemoScreen
+import com.example.presentation.ui.home.HomeScreen
 import com.example.presentation.ui.theme.CocktailRecipesTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             CocktailRecipesTheme {
                 Scaffold { innerPadding ->
-                    DemoScreen(modifier = Modifier.fillMaxSize().padding(innerPadding))
+                    HomeScreen(modifier = Modifier.fillMaxSize().padding(innerPadding))
                 }
             }
         }
