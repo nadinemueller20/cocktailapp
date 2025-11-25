@@ -2,14 +2,15 @@ package com.example.presentation.ui.search
 
 import androidx.compose.runtime.Immutable
 import com.example.presentation.ui.base.Reducer
-import com.example.presentation.ui.home.HomeReducer
+import javax.inject.Inject
 
-class SearchReducer : Reducer<SearchReducer.SearchViewState, SearchReducer.SearchViewEvent, SearchReducer.SearchViewEffect> {
+class SearchReducer @Inject constructor() : Reducer<SearchReducer.SearchViewState, SearchReducer.SearchViewEvent, SearchReducer.SearchViewEffect> {
 
     @Immutable
     sealed class SearchViewEvent : Reducer.ViewEvent {
         data class UpdateLoading(val isLoading: Boolean) : SearchViewEvent()
         data class UpdateText(val text: String) : SearchViewEvent()
+        data class UpdateResult(val result: String) : SearchViewEvent()
     }
 
     @Immutable
@@ -20,12 +21,14 @@ class SearchReducer : Reducer<SearchReducer.SearchViewState, SearchReducer.Searc
     @Immutable
     data class SearchViewState(
         val isLoading: Boolean,
-        val text: String
+        val text: String,
+        val apiResult: String
     ) : Reducer.ViewState {
         companion object {
             fun initial() = SearchViewState(
                 isLoading = false,
-                text = ""
+                text = "",
+                apiResult = ""
             )
         }
     }
@@ -38,8 +41,15 @@ class SearchReducer : Reducer<SearchReducer.SearchViewState, SearchReducer.Searc
             is SearchViewEvent.UpdateLoading -> previousState.copy(
                 isLoading = event.isLoading
             ) to null
+
             is SearchViewEvent.UpdateText -> previousState.copy(
-                text = event.text) to null
+                text = event.text
+            ) to null
+
+            is SearchViewEvent.UpdateResult -> previousState.copy(
+                isLoading = false, // When receiving result, we stop loading
+                apiResult = event.result
+            ) to null
         }
     }
 

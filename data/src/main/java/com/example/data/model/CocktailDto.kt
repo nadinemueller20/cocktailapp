@@ -6,8 +6,7 @@ import kotlinx.serialization.Serializable
 // The envelope that contains the list
 @Serializable
 data class CocktailResponseDto(
-    @SerialName("drinks")
-    val drinks: List<CocktailDto>?
+    @SerialName("drinks") val drinks: List<CocktailDto>?
 )
 
 // Brute object Cocktail
