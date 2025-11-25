@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 // The envelope that contains the list
 @Serializable
 data class CocktailResponseDto(
+    @Serializable(with = CocktailListSerializer::class)
     @SerialName("drinks") val drinks: List<CocktailDto>?
 )
 
