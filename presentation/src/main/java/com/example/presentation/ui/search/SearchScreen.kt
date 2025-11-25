@@ -54,7 +54,7 @@ fun SearchScreenContent(
         OutlinedTextField(
             value = state.text,
             onValueChange = onTextChange,
-            label = { Text("Name of the cocktail") },
+            label = { Text("Name or Ingredient") },
             modifier = Modifier.fillMaxWidth()
         )
 

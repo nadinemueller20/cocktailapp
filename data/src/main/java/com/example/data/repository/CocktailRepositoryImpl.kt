@@ -2,9 +2,11 @@ package com.example.data.repository
 
 import com.example.data.api.TheCocktailApi
 import com.example.domain.model.Cocktail
+import com.example.domain.model.CocktailDetailed
 import com.example.domain.repository.CocktailRepository
 import javax.inject.Inject
 import kotlin.collections.emptyList
+import kotlin.collections.listOfNotNull
 
 class CocktailRepositoryImpl @Inject constructor(
     private val api: TheCocktailApi
@@ -46,6 +48,37 @@ class CocktailRepositoryImpl @Inject constructor(
 
         } catch (e: Exception) {
             // In case of an error, we send it back to the viewModel
+            throw e
+        }
+    }
+
+    override suspend fun getCocktailDetails(id: String): CocktailDetailed? {
+        return try {
+            // Call to network
+            val response = api.getCocktailDetails(id)
+
+            // Mapping
+            val drinkDto = response.drinks?.firstOrNull()
+                ?: return null
+
+            val ingredientsList = listOfNotNull(
+                drinkDto.ingredient1,
+                drinkDto.ingredient2,
+                drinkDto.ingredient3,
+                drinkDto.ingredient4
+            ).filter { it.isNotBlank() }
+
+            CocktailDetailed(
+                id = drinkDto.id,
+                name = drinkDto.name,
+                imageUrl = drinkDto.imageUrl ?: "",
+                instructions = drinkDto.instructions ?: "",
+                isAlcoholic = drinkDto.alcoholic == "Alcoholic",
+                glassType = drinkDto.glassType ?: "",
+                ingredients = ingredientsList
+            )
+
+        } catch (e: Exception) {
             throw e
         }
     }

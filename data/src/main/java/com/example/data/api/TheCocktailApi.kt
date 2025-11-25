@@ -16,6 +16,11 @@ interface TheCocktailApi {
         @Query("i") query: String
     ): CocktailResponseDto
 
+    @GET("lookup.php")
+    suspend fun getCocktailDetails(
+        @Query("i") id: String
+    ): CocktailResponseDto
+
     @GET("random.php")
     suspend fun getRandomCocktail(): CocktailResponseDto
 }
