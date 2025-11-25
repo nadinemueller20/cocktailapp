@@ -1,14 +1,9 @@
 package com.example.presentation.ui.randomGenerator
 
-import android.R.attr.name
 import androidx.lifecycle.viewModelScope
-import com.example.domain.repository.CocktailRepository
 import com.example.domain.usecase.GetRandomCocktailUseCase
 import com.example.presentation.ui.base.BaseViewModel
-import com.example.presentation.ui.home.HomeReducer
-import com.example.presentation.ui.search.SearchReducer
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 

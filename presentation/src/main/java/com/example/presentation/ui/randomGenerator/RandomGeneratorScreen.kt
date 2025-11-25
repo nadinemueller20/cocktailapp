@@ -1,7 +1,5 @@
 package com.example.presentation.ui.randomGenerator
 
-import android.R.attr.onClick
-import android.R.attr.text
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -16,11 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
-import com.example.presentation.ui.home.HomeScreenContent
-import com.example.presentation.ui.home.HomeViewModel
 import com.example.presentation.ui.theme.CocktailRecipesTheme
-import java.util.random.RandomGenerator
 
 @Composable
 fun RandomGeneratorScreen(
