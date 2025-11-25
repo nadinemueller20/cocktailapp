@@ -10,10 +10,30 @@ class CocktailRepositoryImpl @Inject constructor(
     private val api: TheCocktailApi
 ) : CocktailRepository {
 
-    override suspend fun searchCocktails(query: String): List<Cocktail> {
+    override suspend fun searchCocktailsByName(query: String): List<Cocktail> {
         return try {
             // Call to network
-            val response = api.searchCocktails(query)
+            val response = api.searchCocktailsByName(query)
+
+            // Mapping
+            response.drinks?.map { dto ->
+                Cocktail(
+                    id = dto.id,
+                    name = dto.name,
+                    imageUrl = dto.imageUrl ?: ""
+                )
+            } ?: emptyList()
+
+        } catch (e: Exception) {
+            // In case of an error, we send it back to the viewModel
+            throw e
+        }
+    }
+
+    override suspend fun searchCocktailsByIngredient(query: String): List<Cocktail> {
+        return try {
+            // Call to network
+            val response = api.searchCocktailsByIngredient(query)
 
             // Mapping
             response.drinks?.map { dto ->

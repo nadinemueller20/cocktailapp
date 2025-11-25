@@ -14,6 +14,5 @@ data class CocktailResponseDto(
 data class CocktailDto(
     @SerialName("idDrink") val id: String,
     @SerialName("strDrink") val name: String,
-    @SerialName("strInstructions") val instructions: String?,
     @SerialName("strDrinkThumb") val imageUrl: String?
 )

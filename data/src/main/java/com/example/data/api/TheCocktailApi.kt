@@ -7,8 +7,13 @@ import retrofit2.http.Query
 interface TheCocktailApi {
     // Endpoint : https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita
     @GET("search.php")
-    suspend fun searchCocktails(
+    suspend fun searchCocktailsByName(
         @Query("s") query: String
+    ): CocktailResponseDto
+
+    @GET("filter.php")
+    suspend fun searchCocktailsByIngredient(
+        @Query("i") query: String
     ): CocktailResponseDto
 
     @GET("random.php")
