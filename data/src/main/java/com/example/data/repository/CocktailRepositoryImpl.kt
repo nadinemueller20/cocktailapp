@@ -30,4 +30,25 @@ class CocktailRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun getRandomCocktail(): Cocktail {
+        return try {
+            // Call to network
+            val response = api.getRandomCocktail()
+
+            // Mapping
+            val drinkDto = response.drinks?.firstOrNull()
+                ?: throw IllegalStateException("Received empty or null response for random cocktail.")
+
+            Cocktail(
+                id = drinkDto.id,
+                name = drinkDto.name,
+                imageUrl = drinkDto.imageUrl ?: ""
+            )
+
+        } catch (e: Exception) {
+            // In case of an error, we send it back to the viewModel
+            throw e
+        }
+    }
+
 }
