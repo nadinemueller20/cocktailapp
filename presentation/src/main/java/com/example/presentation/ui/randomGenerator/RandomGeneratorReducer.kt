@@ -2,6 +2,7 @@ package com.example.presentation.ui.randomGenerator
 
 import androidx.compose.runtime.Immutable
 import com.example.presentation.ui.base.Reducer
+import com.example.presentation.ui.cocktailPage.CocktailPageReducer.CocktailPageViewEvent
 import javax.inject.Inject
 
 class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorReducer.RandomGeneratorViewState, RandomGeneratorReducer.RandomGeneratorViewEvent, RandomGeneratorReducer.RandomGeneratorViewEffect> {
@@ -10,6 +11,7 @@ class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorRedu
     sealed class RandomGeneratorViewEvent : Reducer.ViewEvent {
         data class UpdateLoading(val isLoading: Boolean) : RandomGeneratorViewEvent()
         data class UpdateResult(val result: String) : RandomGeneratorViewEvent()
+        data class UpdateImage(val imageURL: String) : RandomGeneratorViewEvent()
     }
 
     @Immutable
@@ -20,12 +22,14 @@ class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorRedu
     @Immutable
     data class RandomGeneratorViewState(
         val isLoading: Boolean,
-        val apiResult: String
+        val apiResult: String,
+        val imageURL: String
     ) : Reducer.ViewState {
         companion object {
             fun initial() = RandomGeneratorViewState(
                 isLoading = false,
-                apiResult = ""
+                apiResult = "",
+                imageURL = ""
             )
         }
     }
@@ -41,6 +45,9 @@ class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorRedu
             is RandomGeneratorViewEvent.UpdateResult -> previousState.copy(
                 isLoading = false,
                 apiResult = event.result
+            ) to null
+            is RandomGeneratorViewEvent.UpdateImage -> previousState.copy(
+                imageURL = event.imageURL
             ) to null
         }
     }

@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.example.presentation.ui.theme.CocktailRecipesTheme
 
 @Composable
@@ -77,6 +78,7 @@ fun CocktailPageScreenContent(
             CircularProgressIndicator()
         } else {
             Text(text = state.apiResult)
+            AsyncImage(model = state.imageURL, contentDescription = "")
         }
     }
 }
