@@ -1,5 +1,6 @@
 package com.example.presentation.ui.components
 
+import android.R
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.ui.tooling.preview.Preview
@@ -14,9 +15,15 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.compose.rememberNavController
+import com.example.presentation.ui.theme.Blue539DF3
+import com.example.presentation.ui.theme.Gray484C52
+import com.example.presentation.ui.theme.PoppinsFont
 
 
 @Composable
@@ -24,7 +31,7 @@ fun NavigationBar(navController: NavHostController) {
     val currentDestination = navController.currentBackStackEntryAsState().value?.destination
 
     NavigationBar(
-        containerColor = MaterialTheme.colorScheme.primary,
+        containerColor = Color(0xFFFFFF),
         contentColor = MaterialTheme.colorScheme.onPrimary,
         tonalElevation = 4.dp
     ) {
@@ -35,14 +42,35 @@ fun NavigationBar(navController: NavHostController) {
                 selected = selected,
                 onClick = { /*TODO*/ },
                 icon = {
+                    val tintColor =
+                        when (item) {
+                            is AppDestination.Search,
+                            is AppDestination.RandomGenerator -> Gray484C52
+                            else -> Blue539DF3
+                        }
                     when (item) {
-                        is AppDestination.Search -> Icon(Icons.Default.Search, contentDescription = item.label)
-                        is AppDestination.Home -> Icon(Icons.Default.Home, contentDescription = item.label)
-                        is AppDestination.RandomGenerator -> Icon(Icons.Default.Refresh, contentDescription = item.label)
+                        is AppDestination.Search -> Icon(Icons.Default.Search, contentDescription = item.label, tint = tintColor)
+                        is AppDestination.Home -> Icon(Icons.Default.Home, contentDescription = item.label, tint = tintColor)
+                        is AppDestination.RandomGenerator -> Icon(Icons.Default.Refresh, contentDescription = item.label, tint = tintColor)
                         else -> {}
                     }
                 },
-                label = { Text(item.label) },
+                label = {
+                    val textColor =
+                        if (item.route == AppDestination.Search.route ||
+                            item.route == AppDestination.RandomGenerator.route) {
+                            Gray484C52
+                        } else {
+                            Blue539DF3
+                        }
+
+                    Text(text = item.label,
+                    color = textColor,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontFamily = PoppinsFont
+                    )
+                )
+                },
                 alwaysShowLabel = true,
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.secondary,

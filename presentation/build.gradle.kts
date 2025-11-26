@@ -64,4 +64,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    //Google Fonts
+    implementation("androidx.compose.ui:ui-text-google-fonts:1.9.3")
 }
