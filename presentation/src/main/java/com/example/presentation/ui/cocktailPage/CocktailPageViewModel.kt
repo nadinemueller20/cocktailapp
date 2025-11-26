@@ -38,8 +38,10 @@ class CocktailPageViewModel @Inject constructor(
                 // 3. Formating results
                 if (result != null) {
                     sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateResult(result = "Cocktail : ${result.name}"))
+                    sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateImage(imageURL = result.imageUrl))
                 } else {
                     sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateResult(result = "No cocktail corresponding to id ${id}"))
+                    sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateImage(imageURL = ""))
                 }
 
                 // 4. Error gestion

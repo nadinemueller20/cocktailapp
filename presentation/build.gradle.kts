@@ -55,6 +55,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
 
+    implementation("io.coil-kt:coil-compose:2.5.0")
+
     implementation(libs.hilt.android)
     implementation(libs.hilt.android.navigation)
     ksp(libs.hilt.android.compiler)

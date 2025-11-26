@@ -11,6 +11,7 @@ class CocktailPageReducer @Inject constructor() : Reducer<CocktailPageReducer.Co
         data class UpdateLoading(val isLoading: Boolean) : CocktailPageViewEvent()
         data class UpdateText(val text: String) : CocktailPageViewEvent()
         data class UpdateResult(val result: String) : CocktailPageViewEvent()
+        data class UpdateImage(val imageURL: String) : CocktailPageViewEvent()
     }
 
     @Immutable
@@ -22,13 +23,15 @@ class CocktailPageReducer @Inject constructor() : Reducer<CocktailPageReducer.Co
     data class CocktailPageViewState(
         val isLoading: Boolean,
         val text: String,
-        val apiResult: String
+        val apiResult: String,
+        val imageURL: String
     ) : Reducer.ViewState {
         companion object {
             fun initial() = CocktailPageViewState(
                 isLoading = false,
                 text = "",
-                apiResult = ""
+                apiResult = "",
+                imageURL = ""
             )
         }
     }
@@ -47,6 +50,9 @@ class CocktailPageReducer @Inject constructor() : Reducer<CocktailPageReducer.Co
             is CocktailPageViewEvent.UpdateResult -> previousState.copy(
                 isLoading = false,
                 apiResult = event.result
+            ) to null
+            is CocktailPageViewEvent.UpdateImage -> previousState.copy(
+                imageURL = event.imageURL
             ) to null
         }
     }
