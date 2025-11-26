@@ -19,13 +19,13 @@ class CocktailPageViewModel @Inject constructor(
     reducer = reducer
 )
 {
-    fun onTextChange(text: String) {
+    /*fun onTextChange(text: String) {
         sendEvent(
             event = CocktailPageReducer.CocktailPageViewEvent.UpdateText(text = text)
         )
-    }
+    }*/
 
-    fun onButtonClick() {
+    /*fun onButtonClick() {
         val id = state.value.text
 
         viewModelScope.launch {
@@ -48,6 +48,24 @@ class CocktailPageViewModel @Inject constructor(
             } catch (e: Exception) {
                 sendEvent(CocktailPageReducer.CocktailPageViewEvent.UpdateResult("Error : ${e.message}"))
             }
+        }
+    }*/
+    fun fetchCocktailDetails(id: String) {
+        viewModelScope.launch {
+            sendEvent(CocktailPageReducer.CocktailPageViewEvent.UpdateLoading(true))
+
+            try {
+                val result = useCase(id)
+
+                if (result != null) {
+                    sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateCocktailInfo(result = result))
+                } else {
+                    sendEvent(CocktailPageReducer.CocktailPageViewEvent.UpdateError("No cocktail found with id ${id}"))
+                }
+            } catch (e: Exception) {
+                sendEvent(CocktailPageReducer.CocktailPageViewEvent.UpdateError("Error : ${e.message}"))
+            }
+
         }
     }
 }

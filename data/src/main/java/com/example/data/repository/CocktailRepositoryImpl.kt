@@ -65,7 +65,18 @@ class CocktailRepositoryImpl @Inject constructor(
                 drinkDto.ingredient1,
                 drinkDto.ingredient2,
                 drinkDto.ingredient3,
-                drinkDto.ingredient4
+                drinkDto.ingredient4,
+                drinkDto.ingredient5,
+                drinkDto.ingredient6,
+                drinkDto.ingredient7,
+                drinkDto.ingredient8,
+                drinkDto.ingredient9,
+                drinkDto.ingredient10,
+                drinkDto.ingredient11,
+                drinkDto.ingredient12,
+                drinkDto.ingredient13,
+                drinkDto.ingredient14,
+                drinkDto.ingredient15
             ).filter { it.isNotBlank() }
 
             CocktailDetailed(
