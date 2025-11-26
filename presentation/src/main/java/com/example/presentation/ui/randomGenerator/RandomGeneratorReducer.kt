@@ -2,14 +2,14 @@ package com.example.presentation.ui.randomGenerator
 
 import androidx.compose.runtime.Immutable
 import com.example.presentation.ui.base.Reducer
-import com.example.presentation.ui.home.HomeReducer
+import javax.inject.Inject
 
-class RandomGeneratorReducer : Reducer<RandomGeneratorReducer.RandomGeneratorViewState, RandomGeneratorReducer.RandomGeneratorViewEvent, RandomGeneratorReducer.RandomGeneratorViewEffect> {
+class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorReducer.RandomGeneratorViewState, RandomGeneratorReducer.RandomGeneratorViewEvent, RandomGeneratorReducer.RandomGeneratorViewEffect> {
 
     @Immutable
     sealed class RandomGeneratorViewEvent : Reducer.ViewEvent {
         data class UpdateLoading(val isLoading: Boolean) : RandomGeneratorViewEvent()
-        data class UpdateText(val text: String) : RandomGeneratorViewEvent()
+        data class UpdateResult(val result: String) : RandomGeneratorViewEvent()
     }
 
     @Immutable
@@ -20,12 +20,12 @@ class RandomGeneratorReducer : Reducer<RandomGeneratorReducer.RandomGeneratorVie
     @Immutable
     data class RandomGeneratorViewState(
         val isLoading: Boolean,
-        val text: String
+        val apiResult: String
     ) : Reducer.ViewState {
         companion object {
             fun initial() = RandomGeneratorViewState(
                 isLoading = false,
-                text = ""
+                apiResult = ""
             )
         }
     }
@@ -38,8 +38,10 @@ class RandomGeneratorReducer : Reducer<RandomGeneratorReducer.RandomGeneratorVie
             is RandomGeneratorViewEvent.UpdateLoading -> previousState.copy(
                 isLoading = event.isLoading
             ) to null
-            is RandomGeneratorViewEvent.UpdateText -> previousState.copy(
-                text = event.text) to null
+            is RandomGeneratorViewEvent.UpdateResult -> previousState.copy(
+                isLoading = false,
+                apiResult = event.result
+            ) to null
         }
     }
 

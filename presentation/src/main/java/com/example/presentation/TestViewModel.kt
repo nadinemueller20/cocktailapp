@@ -8,8 +8,4 @@ import javax.inject.Inject
 @HiltViewModel
 class TestViewModel @Inject constructor(
     private val repository: CocktailRepository
-) : ViewModel() {
-    init {
-        val test = repository.getCocktailData()
-    }
-}
+) : ViewModel() {}
