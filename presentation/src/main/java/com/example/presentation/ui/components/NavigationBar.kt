@@ -1,6 +1,3 @@
-package com.example.presentation.ui.components
-
-import android.R
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.ui.tooling.preview.Preview
@@ -15,11 +12,9 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.compose.rememberNavController
 import com.example.presentation.ui.theme.Blue539DF3
 import com.example.presentation.ui.theme.Gray484C52
@@ -40,7 +35,17 @@ fun NavigationBar(navController: NavHostController) {
 
             NavigationBarItem(
                 selected = selected,
-                onClick = { /*TODO*/ },
+                onClick = {
+                    if (!selected) {
+                        navController.navigate(item.route) {
+                            popUpTo(AppDestination.Home.route) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                },
                 icon = {
                     val tintColor =
                         when (item) {
@@ -65,11 +70,11 @@ fun NavigationBar(navController: NavHostController) {
                         }
 
                     Text(text = item.label,
-                    color = textColor,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontFamily = PoppinsFont
+                        color = textColor,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontFamily = PoppinsFont
+                        )
                     )
-                )
                 },
                 alwaysShowLabel = true,
                 colors = NavigationBarItemDefaults.colors(

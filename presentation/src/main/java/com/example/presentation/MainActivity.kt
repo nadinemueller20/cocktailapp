@@ -25,25 +25,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CocktailRecipesTheme {
-                Scaffold { innerPadding ->
-                    HomeScreen(modifier = Modifier.fillMaxSize().padding(innerPadding))
-                }
+                MainScreen()
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun ScreenPreview() {
     CocktailRecipesTheme {
         MainScreen()
     }
