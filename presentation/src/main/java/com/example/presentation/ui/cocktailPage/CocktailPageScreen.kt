@@ -16,6 +16,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -24,6 +27,7 @@ import coil.compose.AsyncImage
 import com.example.domain.model.CocktailDetailed
 import com.example.presentation.ui.theme.CocktailRecipesTheme
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 
 @Composable
@@ -56,11 +60,23 @@ fun CocktailPageContent(
             state.isLoading -> {
                 LoadingView()
             }
+
             state.errorMessage != null -> {
                 ErrorView(message = state.errorMessage)
             }
+
             state.apiResult != null -> {
-                CocktailDetailsView(cocktail = state.apiResult)
+                var isImageReady by remember { mutableStateOf(false) }
+
+                CocktailDetailsView(
+                    cocktail = state.apiResult,
+                    onImageLoaded = { isImageReady = true },
+                    modifier = Modifier.alpha(if (isImageReady) 1f else 0f)
+                )
+
+                if (!isImageReady) {
+                    LoadingView()
+                }
             }
         }
     }
@@ -90,7 +106,7 @@ fun ErrorView(message: String) {
 }
 
 @Composable
-fun CocktailDetailsView(cocktail: CocktailDetailed, modifier: Modifier = Modifier) {
+fun CocktailDetailsView(cocktail: CocktailDetailed, onImageLoaded: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -99,7 +115,7 @@ fun CocktailDetailsView(cocktail: CocktailDetailed, modifier: Modifier = Modifie
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(32.dp)
     ) {
-        CocktailHeader(name = cocktail.name, imageUrl = cocktail.imageUrl)
+        CocktailHeader(name = cocktail.name, imageUrl = cocktail.imageUrl, onImageLoaded = onImageLoaded)
 
         HorizontalDivider()
 
@@ -112,13 +128,13 @@ fun CocktailDetailsView(cocktail: CocktailDetailed, modifier: Modifier = Modifie
 }
 
 @Composable
-fun CocktailHeader(name: String, imageUrl: String, modifier: Modifier = Modifier) {
+fun CocktailHeader(name: String, imageUrl: String, onImageLoaded: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(text = name, style = MaterialTheme.typography.displaySmall)
-        AsyncImage(model = imageUrl, contentDescription = name)
+        AsyncImage(model = imageUrl, contentDescription = name, onSuccess = { onImageLoaded() }, onError = { onImageLoaded() })
     }
 }
 
