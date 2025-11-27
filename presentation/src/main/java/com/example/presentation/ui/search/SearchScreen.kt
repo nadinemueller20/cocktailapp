@@ -10,6 +10,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.presentation.ui.theme.CocktailRecipesTheme
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -75,8 +78,34 @@ fun SearchScreenContent(
 
         if (state.isLoading) {
             CircularProgressIndicator()
-        } else {
-            Text(text = state.apiResult)
+        } else if (state.apiResult != null){
+            if (!state.apiResult.isEmpty()) {
+                Text(
+                    text = "By Name :",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                state.apiResult.byName.forEach { cocktail ->
+                    Text(text = cocktail.name)
+                }
+                HorizontalDivider()
+                Text(
+                    text = "By Ingredients :",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                state.apiResult.byIngredient.forEach { cocktail ->
+                    Text(text = cocktail.name)
+                }
+            } else {
+                Text(text = "No cocktail found.")
+            }
+        }
+
+        if (state.error != null) {
+            Text(text = state.error)
         }
     }
 }

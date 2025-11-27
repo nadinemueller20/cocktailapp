@@ -36,30 +36,13 @@ class SearchViewModel @Inject constructor(
                 // 2. API Call
                 val searchResults = useCase(query)
 
-                // 3. Formating results
-                val sb = StringBuilder()
+                // 3. Sending results
+                sendEvent(SearchReducer.SearchViewEvent.UpdateResult(searchResults))
 
-                if (!searchResults.isEmpty()) {
-                    if (searchResults.byName.isNotEmpty()) {
-                        sb.append("--- BY NAME ---\n")
-                        searchResults.byName.forEach { sb.append("- ${it.name} (${it.id})\n") }
-                        sb.append("\n")
-                    }
-                    if (searchResults.byIngredient.isNotEmpty()) {
-                        sb.append("--- BY INGREDIENT ---\n")
-                        searchResults.byIngredient.forEach { sb.append("- ${it.name} (${it.id})\n") }
-                        sb.append("\n")
-                    }
-
-                } else {
-                    sb.append("No cocktail found")
-                }
-
-                sendEvent(event = SearchReducer.SearchViewEvent.UpdateResult(result = sb.toString()))
 
             // 4. Error gestion
             } catch (e: Exception) {
-                sendEvent(SearchReducer.SearchViewEvent.UpdateResult("Error : ${e.message}"))
+                sendEvent(SearchReducer.SearchViewEvent.UpdateError("Error : ${e.message}"))
             }
         }
     }
