@@ -1,7 +1,7 @@
 package com.example.presentation.ui.cocktailPage
 
 import androidx.compose.runtime.Immutable
-import com.example.domain.model.CocktailDetailed
+import com.example.domain.model.Cocktail
 import com.example.presentation.ui.base.Reducer
 import javax.inject.Inject
 
@@ -10,7 +10,7 @@ class CocktailPageReducer @Inject constructor() : Reducer<CocktailPageReducer.Co
     @Immutable
     sealed class CocktailPageViewEvent : Reducer.ViewEvent {
         data class UpdateLoading(val isLoading: Boolean) : CocktailPageViewEvent()
-        data class UpdateCocktailInfo(val result: CocktailDetailed) : CocktailPageViewEvent()
+        data class UpdateCocktailInfo(val result: Cocktail) : CocktailPageViewEvent()
         data class UpdateError(val errorMessage: String) : CocktailPageViewEvent()
     }
 
@@ -22,7 +22,7 @@ class CocktailPageReducer @Inject constructor() : Reducer<CocktailPageReducer.Co
     @Immutable
     data class CocktailPageViewState(
         val isLoading: Boolean,
-        val apiResult: CocktailDetailed? = null,
+        val apiResult: Cocktail? = null,
         val errorMessage: String? = null
     ) : Reducer.ViewState {
         companion object {

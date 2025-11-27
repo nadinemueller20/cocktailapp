@@ -24,7 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
-import com.example.domain.model.CocktailDetailed
+import com.example.domain.model.Cocktail
 import com.example.presentation.ui.theme.CocktailRecipesTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
@@ -37,7 +37,7 @@ fun CocktailPageScreen(
 ) {
 
     val state by viewModel.state.collectAsState()
-    val cocktailId = "12560"
+    val cocktailId = "11004"
 
     androidx.compose.runtime.LaunchedEffect(key1 = cocktailId) {
         viewModel.fetchCocktailDetails(cocktailId)
@@ -106,7 +106,7 @@ fun ErrorView(message: String) {
 }
 
 @Composable
-fun CocktailDetailsView(cocktail: CocktailDetailed, onImageLoaded: () -> Unit, modifier: Modifier = Modifier) {
+fun CocktailDetailsView(cocktail: Cocktail, onImageLoaded: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -139,7 +139,7 @@ fun CocktailHeader(name: String, imageUrl: String, onImageLoaded: () -> Unit, mo
 }
 
 @Composable
-fun IngredientsSection(ingredients: Map<String?, String?>, modifier: Modifier = Modifier) {
+fun IngredientsSection(ingredients: Map<String, String>, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -151,20 +151,16 @@ fun IngredientsSection(ingredients: Map<String?, String?>, modifier: Modifier = 
         )
 
         ingredients.forEach { (ingredient, measure) ->
-            if (ingredient != null) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 24.dp)) {
-                    Text("• ", style = MaterialTheme.typography.bodyLarge)
-                    Text(
-                        text = ingredient,
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    if (measure != null) {
-                        Text(
-                            text = " (${measure})",
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                    }
-                }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 24.dp)) {
+                Text("• ", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = ingredient,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    text = " (${measure})",
+                    style = MaterialTheme.typography.bodyLarge
+                )
             }
         }
     }

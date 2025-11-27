@@ -44,7 +44,7 @@ data class CocktailDto(
     @SerialName("strMeasure1") val measure1: String? = null,
     @SerialName("strMeasure2") val measure2: String? = null,
     @SerialName("strMeasure3") val measure3: String? = null,
-    @SerialName("strIMeasure4") val measure4: String? = null,
+    @SerialName("strMeasure4") val measure4: String? = null,
     @SerialName("strMeasure5") val measure5: String? = null,
     @SerialName("strMeasure6") val measure6: String? = null,
     @SerialName("strMeasure7") val measure7: String? = null,

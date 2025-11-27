@@ -2,7 +2,6 @@ package com.example.data.repository
 
 import com.example.data.api.TheCocktailApi
 import com.example.domain.model.Cocktail
-import com.example.domain.model.CocktailDetailed
 import com.example.domain.repository.CocktailRepository
 import javax.inject.Inject
 import kotlin.collections.emptyList
@@ -51,7 +50,7 @@ class CocktailRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getCocktailDetails(id: String): CocktailDetailed? {
+    override suspend fun getCocktailDetails(id: String): Cocktail? {
         return try {
             // Call to network
             val response = api.getCocktailDetails(id)
@@ -60,7 +59,7 @@ class CocktailRepositoryImpl @Inject constructor(
             val drinkDto = response.drinks?.firstOrNull()
                 ?: return null
 
-            val ingredientsList = mapOf(
+            val rawIngredientsList = mapOf(
                 drinkDto.ingredient1 to drinkDto.measure1,
                 drinkDto.ingredient2 to drinkDto.measure2,
                 drinkDto.ingredient3 to drinkDto.measure3,
@@ -78,7 +77,12 @@ class CocktailRepositoryImpl @Inject constructor(
                 drinkDto.ingredient15 to drinkDto.measure15
             )
 
-            CocktailDetailed(
+            val ingredientsList = rawIngredientsList
+                .filterKeys { !it.isNullOrBlank() }
+                .mapKeys { it.key!! }
+                .mapValues { it.value ?: "" }
+
+            Cocktail(
                 id = drinkDto.id,
                 name = drinkDto.name,
                 imageUrl = drinkDto.imageUrl ?: "",
