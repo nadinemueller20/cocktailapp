@@ -19,37 +19,7 @@ class CocktailPageViewModel @Inject constructor(
     reducer = reducer
 )
 {
-    /*fun onTextChange(text: String) {
-        sendEvent(
-            event = CocktailPageReducer.CocktailPageViewEvent.UpdateText(text = text)
-        )
-    }*/
 
-    /*fun onButtonClick() {
-        val id = state.value.text
-
-        viewModelScope.launch {
-            sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateLoading(isLoading = true))
-
-            try {
-                // 2. API Call
-                val result = useCase(id)
-
-                // 3. Formating results
-                if (result != null) {
-                    sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateResult(result = "Cocktail : ${result.name}"))
-                    sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateImage(imageURL = result.imageUrl))
-                } else {
-                    sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateResult(result = "No cocktail corresponding to id ${id}"))
-                    sendEvent(event = CocktailPageReducer.CocktailPageViewEvent.UpdateImage(imageURL = ""))
-                }
-
-                // 4. Error gestion
-            } catch (e: Exception) {
-                sendEvent(CocktailPageReducer.CocktailPageViewEvent.UpdateResult("Error : ${e.message}"))
-            }
-        }
-    }*/
     fun fetchCocktailDetails(id: String) {
         viewModelScope.launch {
             sendEvent(CocktailPageReducer.CocktailPageViewEvent.UpdateLoading(true))
