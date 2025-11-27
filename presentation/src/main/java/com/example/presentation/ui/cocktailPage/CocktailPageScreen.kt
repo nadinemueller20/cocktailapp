@@ -37,7 +37,7 @@ fun CocktailPageScreen(
 ) {
 
     val state by viewModel.state.collectAsState()
-    val cocktailId = "11002"
+    val cocktailId = "12560"
 
     androidx.compose.runtime.LaunchedEffect(key1 = cocktailId) {
         viewModel.fetchCocktailDetails(cocktailId)
@@ -139,7 +139,7 @@ fun CocktailHeader(name: String, imageUrl: String, onImageLoaded: () -> Unit, mo
 }
 
 @Composable
-fun IngredientsSection(ingredients: List<String>, modifier: Modifier = Modifier) {
+fun IngredientsSection(ingredients: Map<String?, String?>, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -150,15 +150,20 @@ fun IngredientsSection(ingredients: List<String>, modifier: Modifier = Modifier)
             fontWeight = FontWeight.Bold
         )
 
-        ingredients.forEach { ingredient ->
-            if (ingredient.isNotBlank()) {
+        ingredients.forEach { (ingredient, measure) ->
+            if (ingredient != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 24.dp)) {
                     Text("• ", style = MaterialTheme.typography.bodyLarge)
                     Text(
                         text = ingredient,
                         style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(vertical = 2.dp)
                     )
+                    if (measure != null) {
+                        Text(
+                            text = " (${measure})",
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
                 }
             }
         }

@@ -9,5 +9,5 @@ data class CocktailDetailed(
     val isAlcoholic: Boolean,
     val glassType: String,
 
-    val ingredients: List<String>
+    val ingredients: Map<String?, String?>
 )
