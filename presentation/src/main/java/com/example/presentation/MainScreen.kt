@@ -5,7 +5,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
-import com.example.presentation.ui.components.NavigationBar
+import com.example.presentation.ui.components.BottomNavigationBar
 import com.example.presentation.ui.navigation.AppNavHost
 
 
@@ -15,7 +15,7 @@ fun MainScreen() {
     val navController = rememberNavController()
 
     Scaffold(
-        bottomBar = { NavigationBar(navController) }
+        bottomBar = { BottomNavigationBar(navController) }
     ) { padding ->
         AppNavHost(navController = navController, modifier = Modifier.padding(padding))
     }

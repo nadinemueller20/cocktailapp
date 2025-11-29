@@ -89,12 +89,10 @@ fun BottomNavigationBar(navController: NavHostController) {
         }
     }
 }
-/*
+
 @Preview
 @Composable
 fun BottomNavigationBarPreview() {
     val navController = rememberNavController()
     BottomNavigationBar(navController = navController)
 }
-
- */
