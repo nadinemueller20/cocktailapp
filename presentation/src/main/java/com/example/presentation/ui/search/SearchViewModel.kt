@@ -3,7 +3,6 @@ package com.example.presentation.ui.search
 import androidx.lifecycle.viewModelScope
 import com.example.domain.repository.CocktailRepository
 import com.example.presentation.ui.base.BaseViewModel
-import com.example.presentation.ui.home.HomeReducer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

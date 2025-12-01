@@ -1,6 +1,5 @@
 package com.example.presentation.ui.home
 
-import android.R.attr.text
 import androidx.lifecycle.viewModelScope
 import com.example.domain.repository.CocktailRepository
 import com.example.presentation.ui.base.BaseViewModel
