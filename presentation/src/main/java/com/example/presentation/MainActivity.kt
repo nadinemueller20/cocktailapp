@@ -11,6 +11,8 @@ import com.google.firebase.Firebase
 import dagger.hilt.android.AndroidEntryPoint
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
+import com.google.firebase.appdistribution.InterruptionLevel
+import com.google.firebase.appdistribution.appDistribution
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -22,6 +24,9 @@ class MainActivity : ComponentActivity() {
         firebaseAnalytics = Firebase.analytics
 
         super.onCreate(savedInstanceState)
+        Firebase.appDistribution.showFeedbackNotification(
+            R.string.additionalFormText,
+            InterruptionLevel.HIGH)
         enableEdgeToEdge()
         setContent {
             CocktailRecipesTheme {

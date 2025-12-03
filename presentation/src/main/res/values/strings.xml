@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Cocktail Recipes</string>
+    <string name="additionalFormText">Feedbacks</string>
 </resources>
