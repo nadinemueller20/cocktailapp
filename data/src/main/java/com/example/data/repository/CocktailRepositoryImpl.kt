@@ -2,11 +2,9 @@ package com.example.data.repository
 
 import com.example.data.api.TheCocktailApi
 import com.example.domain.model.Cocktail
-import com.example.domain.model.CocktailDetailed
 import com.example.domain.repository.CocktailRepository
 import javax.inject.Inject
 import kotlin.collections.emptyList
-import kotlin.collections.listOfNotNull
 
 class CocktailRepositoryImpl @Inject constructor(
     private val api: TheCocktailApi
@@ -52,7 +50,7 @@ class CocktailRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getCocktailDetails(id: String): CocktailDetailed? {
+    override suspend fun getCocktailDetails(id: String): Cocktail? {
         return try {
             // Call to network
             val response = api.getCocktailDetails(id)
@@ -61,14 +59,30 @@ class CocktailRepositoryImpl @Inject constructor(
             val drinkDto = response.drinks?.firstOrNull()
                 ?: return null
 
-            val ingredientsList = listOfNotNull(
-                drinkDto.ingredient1,
-                drinkDto.ingredient2,
-                drinkDto.ingredient3,
-                drinkDto.ingredient4
-            ).filter { it.isNotBlank() }
+            val rawIngredientsList = mapOf(
+                drinkDto.ingredient1 to drinkDto.measure1,
+                drinkDto.ingredient2 to drinkDto.measure2,
+                drinkDto.ingredient3 to drinkDto.measure3,
+                drinkDto.ingredient4 to drinkDto.measure4,
+                drinkDto.ingredient5 to drinkDto.measure5,
+                drinkDto.ingredient6 to drinkDto.measure6,
+                drinkDto.ingredient7 to drinkDto.measure7,
+                drinkDto.ingredient8 to drinkDto.measure8,
+                drinkDto.ingredient9 to drinkDto.measure9,
+                drinkDto.ingredient10 to drinkDto.measure10,
+                drinkDto.ingredient11 to drinkDto.measure11,
+                drinkDto.ingredient12 to drinkDto.measure12,
+                drinkDto.ingredient13 to drinkDto.measure13,
+                drinkDto.ingredient14 to drinkDto.measure14,
+                drinkDto.ingredient15 to drinkDto.measure15
+            )
 
-            CocktailDetailed(
+            val ingredientsList = rawIngredientsList
+                .filterKeys { !it.isNullOrBlank() }
+                .mapKeys { it.key!! }
+                .mapValues { it.value ?: "" }
+
+            Cocktail(
                 id = drinkDto.id,
                 name = drinkDto.name,
                 imageUrl = drinkDto.imageUrl ?: "",
