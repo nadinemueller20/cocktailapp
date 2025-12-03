@@ -61,6 +61,7 @@ fun BottomNavigationBar(navController: NavHostController) {
                             is AppDestination.Search -> Icons.Default.Search
                             is AppDestination.Home -> Icons.Default.Home
                             is AppDestination.RandomGenerator -> Icons.Default.Refresh
+                            else -> Icons.Default.Home
                         }
                         Box(
                             modifier = Modifier
@@ -96,6 +97,7 @@ fun BottomNavigationBar(navController: NavHostController) {
                                 contentDescription = item.label,
                                 tint = Gray484C52
                             )
+                            else -> {}
                         }
                     }
                 },
