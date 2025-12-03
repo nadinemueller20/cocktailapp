@@ -7,12 +7,20 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.presentation.ui.theme.CocktailRecipesTheme
+import com.google.firebase.Firebase
 import dagger.hilt.android.AndroidEntryPoint
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.analytics.analytics
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    private lateinit var firebaseAnalytics: FirebaseAnalytics
+
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        firebaseAnalytics = Firebase.analytics
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {

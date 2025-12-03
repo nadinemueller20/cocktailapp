@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1029627494884",
+    "project_id": "cocktail-app-29cae",
+    "storage_bucket": "cocktail-app-29cae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1029627494884:android:0f551ff238c9c2ca3f87f1",
+        "android_client_info": {
+          "package_name": "com.example.cocktailrecipes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAey13q9xgToVgf7rBblM5o4qVKZ7uGeTE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
