@@ -11,14 +11,15 @@ import com.example.presentation.ui.theme.CocktailRecipesTheme
 fun HomeScreen(modifier: Modifier = Modifier,
                viewModel: HomeViewModel = hiltViewModel()) {
 
-    HomeScreenContent()
+    HomeScreenContent(modifier)
 
 }
 
 @Composable
 fun HomeScreenContent(modifier: Modifier = Modifier) {
     Text(
-        text = "Hi, this is working perfectly !"
+        text = "Hi, this is working perfectly !",
+        modifier = modifier
     )
 }
 

@@ -21,15 +21,15 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier) {
     ) {
         composable(AppDestination.Search.route) { backStackEntry ->
             val viewModel: SearchViewModel = hiltViewModel(backStackEntry)
-            SearchScreen(viewModel = viewModel)
+            SearchScreen(modifier, viewModel = viewModel)
         }
         composable(AppDestination.Home.route) { backStackEntry ->
             val viewModel: HomeViewModel = hiltViewModel(backStackEntry)
-            HomeScreen(viewModel = viewModel)
+            HomeScreen(modifier, viewModel = viewModel)
         }
         composable(AppDestination.RandomGenerator.route) { backStackEntry ->
             val viewModel: RandomGeneratorViewModel = hiltViewModel(backStackEntry)
-            RandomGeneratorScreen(viewModel = viewModel)
+            RandomGeneratorScreen(modifier, viewModel = viewModel)
         }
     }
 }
