@@ -12,7 +12,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.presentation.ui.search.SearchViewModel
 import com.example.presentation.ui.home.HomeViewModel
 import com.example.presentation.ui.randomGenerator.RandomGeneratorViewModel
-
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.example.presentation.ui.cocktailPage.CocktailPageScreen
+import com.example.presentation.ui.cocktailPage.CocktailPageViewModel
 @Composable
 fun AppNavHost(navController: NavHostController, modifier: Modifier) {
     NavHost(
@@ -21,7 +24,13 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier) {
     ) {
         composable(AppDestination.Search.route) { backStackEntry ->
             val viewModel: SearchViewModel = hiltViewModel(backStackEntry)
-            SearchScreen(modifier, viewModel = viewModel)
+            SearchScreen(
+                modifier = modifier,
+                viewModel = viewModel,
+                onCocktailClick = { cocktailId ->
+                    navController.navigate("${AppDestination.CocktailPage.route}/$cocktailId")
+                }
+            )
         }
         composable(AppDestination.Home.route) { backStackEntry ->
             val viewModel: HomeViewModel = hiltViewModel(backStackEntry)
@@ -30,6 +39,22 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier) {
         composable(AppDestination.RandomGenerator.route) { backStackEntry ->
             val viewModel: RandomGeneratorViewModel = hiltViewModel(backStackEntry)
             RandomGeneratorScreen(modifier, viewModel = viewModel)
+        }
+        composable(
+            route = "${AppDestination.CocktailPage.route}/{cocktailId}",
+            arguments = listOf(
+                navArgument("cocktailId") {
+                    type = NavType.StringType
+                }
+            )
+        ) { backStackEntry ->
+            val viewModel: CocktailPageViewModel = hiltViewModel(backStackEntry)
+            val cocktailId = backStackEntry.arguments?.getString("cocktailId") ?: ""
+            CocktailPageScreen(
+                modifier = modifier,
+                viewModel = viewModel,
+                cocktailId = cocktailId
+            )
         }
     }
 }

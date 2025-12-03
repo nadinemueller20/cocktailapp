@@ -33,11 +33,11 @@ import androidx.compose.ui.text.font.FontWeight
 @Composable
 fun CocktailPageScreen(
     modifier: Modifier = Modifier,
-    viewModel: CocktailPageViewModel = hiltViewModel()
+    viewModel: CocktailPageViewModel = hiltViewModel(),
+    cocktailId: String
 ) {
 
     val state by viewModel.state.collectAsState()
-    val cocktailId = "11004"
 
     androidx.compose.runtime.LaunchedEffect(key1 = cocktailId) {
         viewModel.fetchCocktailDetails(cocktailId)

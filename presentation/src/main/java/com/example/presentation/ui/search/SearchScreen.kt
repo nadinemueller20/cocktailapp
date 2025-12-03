@@ -1,5 +1,6 @@
 package com.example.presentation.ui.search
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,7 +28,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun SearchScreen(
     modifier: Modifier = Modifier,
-    viewModel: SearchViewModel = hiltViewModel()
+    viewModel: SearchViewModel = hiltViewModel(),
+    onCocktailClick: (String) -> Unit
 ) {
 
     val state by viewModel.state.collectAsState()
@@ -36,6 +38,7 @@ fun SearchScreen(
         state = state,
         onTextChange = viewModel::onTextChange,
         onButtonClick = viewModel::onButtonClick,
+        onCocktailClick = onCocktailClick,
         modifier = modifier
     )
 
@@ -46,6 +49,7 @@ fun SearchScreenContent(
     state: SearchReducer.SearchViewState,
     onTextChange: (String) -> Unit,
     onButtonClick: () -> Unit,
+    onCocktailClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -87,7 +91,12 @@ fun SearchScreenContent(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 state.apiResult.byName.forEach { cocktail ->
-                    Text(text = cocktail.name)
+                    Text(
+                        text = cocktail.name,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onCocktailClick(cocktail.id) }
+                    )
                 }
                 HorizontalDivider()
                 Text(
@@ -97,7 +106,12 @@ fun SearchScreenContent(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 state.apiResult.byIngredient.forEach { cocktail ->
-                    Text(text = cocktail.name)
+                    Text(
+                        text = cocktail.name,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onCocktailClick(cocktail.id) }
+                    )
                 }
             } else {
                 Text(text = "No cocktail found.")
@@ -117,7 +131,8 @@ private fun SearchScreenPreview() {
         SearchScreenContent(
             state = SearchReducer.SearchViewState.initial(),
             onTextChange = {  },
-            onButtonClick = {  }
+            onButtonClick = {  },
+            onCocktailClick = { }
         )
     }
 }
