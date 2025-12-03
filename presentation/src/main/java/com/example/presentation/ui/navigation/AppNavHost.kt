@@ -1,0 +1,35 @@
+package com.example.presentation.ui.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.presentation.ui.home.HomeScreen
+import com.example.presentation.ui.randomGenerator.RandomGeneratorScreen
+import com.example.presentation.ui.search.SearchScreen
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.presentation.ui.search.SearchViewModel
+import com.example.presentation.ui.home.HomeViewModel
+import com.example.presentation.ui.randomGenerator.RandomGeneratorViewModel
+
+@Composable
+fun AppNavHost(navController: NavHostController, modifier: Modifier) {
+    NavHost(
+        navController = navController,
+        startDestination = AppDestination.Home.route
+    ) {
+        composable(AppDestination.Search.route) { backStackEntry ->
+            val viewModel: SearchViewModel = hiltViewModel(backStackEntry)
+            SearchScreen(viewModel = viewModel)
+        }
+        composable(AppDestination.Home.route) { backStackEntry ->
+            val viewModel: HomeViewModel = hiltViewModel(backStackEntry)
+            HomeScreen(viewModel = viewModel)
+        }
+        composable(AppDestination.RandomGenerator.route) { backStackEntry ->
+            val viewModel: RandomGeneratorViewModel = hiltViewModel(backStackEntry)
+            RandomGeneratorScreen(viewModel = viewModel)
+        }
+    }
+}

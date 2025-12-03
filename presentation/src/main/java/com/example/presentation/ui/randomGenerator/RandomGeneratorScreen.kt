@@ -18,10 +18,8 @@ import coil.compose.AsyncImage
 import com.example.presentation.ui.theme.CocktailRecipesTheme
 
 @Composable
-fun RandomGeneratorScreen(
-    modifier: Modifier = Modifier,
-    viewModel: RandomGeneratorViewModel = hiltViewModel()
-) {
+fun RandomGeneratorScreen(modifier: Modifier = Modifier,
+               viewModel: RandomGeneratorViewModel = hiltViewModel()) {
 
     val state by viewModel.state.collectAsState()
 
