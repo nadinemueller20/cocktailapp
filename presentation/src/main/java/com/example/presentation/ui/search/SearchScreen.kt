@@ -1,19 +1,23 @@
 package com.example.presentation.ui.search
 
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
@@ -31,6 +35,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment.Companion.CenterVertically
+import androidx.compose.ui.draw.clip
+import coil.compose.AsyncImage
+import com.example.domain.model.Cocktail
 
 @Composable
 fun SearchScreen(
@@ -59,36 +67,94 @@ fun SearchScreenContent(
     onCocktailClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
-            .verticalScroll(rememberScrollState())
+            .padding(top = 16.dp, start = 16.dp, end = 16.dp)
     ) {
-        SearchBar(
-            state = state,
-            onTextChange = onTextChange,
-            onButtonClick = onButtonClick
-        )
+        // Search bar
+        item {
+            SearchBar(
+                state = state,
+                onTextChange = onTextChange,
+                onButtonClick = onButtonClick
+            )
+            Spacer (modifier = Modifier.height(32.dp))
+        }
 
-        Spacer (modifier = Modifier.height(32.dp))
-
-        if (state.isLoading) {
-            CircularProgressIndicator()
-        } else if (state.apiResult != null){
-            if (!state.apiResult.isEmpty()) {
-                SearchResults(
-                    state = state,
-                    onCocktailClick = onCocktailClick
-                )
-            } else {
-                Text(text = "No cocktail found.")
+        // Loading, error, and empty results
+        item {
+            if (state.isLoading) {
+                CircularProgressIndicator()
+            } else if (state.apiResult != null){
+                if (state.apiResult.isEmpty()) {
+                    Text(text = "No cocktail found.")
+                }
+            }
+            if (state.error != null) {
+                Text(text = state.error)
             }
         }
 
-        if (state.error != null) {
-            Text(text = state.error)
+        // Search results (By Name)
+        state.apiResult?.byName?.let { cocktailsByName ->
+            if (cocktailsByName.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "By Name :",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
+                items(
+                    items = cocktailsByName,
+                    key = { cocktail -> cocktail.id }
+                ) { cocktail ->
+                    CocktailCard(
+                        cocktail = cocktail,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onCocktailClick(cocktail.id) }
+                    )
+                }
+            }
         }
+
+        // Divider
+        item {
+            if (state.apiResult?.byName?.isNotEmpty() == true && state.apiResult?.byIngredient?.isNotEmpty() == true) {
+                HorizontalDivider(modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
+            }
+        }
+
+        // Search results (By Ingredient)
+        state.apiResult?.byIngredient?.let { cocktailsByIngredient ->
+            if (cocktailsByIngredient.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "By Ingredients :",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
+                items(
+                    items = cocktailsByIngredient,
+                    key = { cocktail -> cocktail.id }
+                ) { cocktail ->
+                    CocktailCard(
+                        cocktail = cocktail,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onCocktailClick(cocktail.id) }
+                    )
+                }
+            }
+        }
+
     }
 }
 
@@ -131,38 +197,30 @@ fun SearchBar(
 }
 
 @Composable
-fun SearchResults(
-    state: SearchReducer.SearchViewState,
-    onCocktailClick: (String) -> Unit,
+fun CocktailCard(
+    cocktail: Cocktail,
+    modifier: Modifier = Modifier
 ) {
-    Text(
-        text = "By Name :",
-        style = MaterialTheme.typography.titleLarge,
-        fontWeight = FontWeight.Bold
-    )
-    Spacer(modifier = Modifier.height(16.dp))
-    state.apiResult?.byName?.forEach { cocktail ->
-        Text(
-            text = cocktail.name,
+    Card(
+        shape = RoundedCornerShape(34.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        modifier = modifier
+            .padding(8.dp)
+    ) {
+        Row(
+            verticalAlignment = CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { onCocktailClick(cocktail.id) }
-        )
-    }
-    HorizontalDivider()
-    Text(
-        text = "By Ingredients :",
-        style = MaterialTheme.typography.titleLarge,
-        fontWeight = FontWeight.Bold
-    )
-    Spacer(modifier = Modifier.height(16.dp))
-    state.apiResult?.byIngredient?.forEach { cocktail ->
-        Text(
-            text = cocktail.name,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { onCocktailClick(cocktail.id) }
-        )
+                .padding(4.dp)
+        ) {
+            AsyncImage(
+                model = cocktail.imageUrl,
+                contentDescription = cocktail.name,
+                modifier = Modifier.width(64.dp).clip(RoundedCornerShape(40.dp))
+            )
+            Text(text = cocktail.name, Modifier.weight(1F))
+        }
     }
 }
 
