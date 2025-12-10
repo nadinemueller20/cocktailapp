@@ -8,10 +8,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -24,6 +29,8 @@ import com.example.presentation.ui.theme.CocktailRecipesTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.material3.Icon
 
 @Composable
 fun SearchScreen(
@@ -55,28 +62,14 @@ fun SearchScreenContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(64.dp)
+            .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        OutlinedTextField(
-            value = state.text,
-            onValueChange = onTextChange,
-            label = { Text("Name or Ingredient") },
-            modifier = Modifier.fillMaxWidth()
+        SearchBar(
+            state = state,
+            onTextChange = onTextChange,
+            onButtonClick = onButtonClick
         )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Button(
-            onClick = onButtonClick,
-            enabled = !state.isLoading // Disables button during loading
-        ) {
-            if (state.isLoading) {
-                Text("Searching...")
-            } else {
-                Text("Start search")
-            }
-        }
 
         Spacer (modifier = Modifier.height(32.dp))
 
@@ -84,35 +77,10 @@ fun SearchScreenContent(
             CircularProgressIndicator()
         } else if (state.apiResult != null){
             if (!state.apiResult.isEmpty()) {
-                Text(
-                    text = "By Name :",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                SearchResults(
+                    state = state,
+                    onCocktailClick = onCocktailClick
                 )
-                Spacer(modifier = Modifier.height(16.dp))
-                state.apiResult.byName.forEach { cocktail ->
-                    Text(
-                        text = cocktail.name,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onCocktailClick(cocktail.id) }
-                    )
-                }
-                HorizontalDivider()
-                Text(
-                    text = "By Ingredients :",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                state.apiResult.byIngredient.forEach { cocktail ->
-                    Text(
-                        text = cocktail.name,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onCocktailClick(cocktail.id) }
-                    )
-                }
             } else {
                 Text(text = "No cocktail found.")
             }
@@ -121,6 +89,80 @@ fun SearchScreenContent(
         if (state.error != null) {
             Text(text = state.error)
         }
+    }
+}
+
+@Composable
+fun SearchBar(
+    state: SearchReducer.SearchViewState,
+    onTextChange: (String) -> Unit,
+    onButtonClick: () -> Unit,
+) {
+    OutlinedTextField(
+        value = state.text,
+        onValueChange = onTextChange,
+        label = { Text("Name or Ingredient") },
+        singleLine = true,
+        shape = RoundedCornerShape(32.dp),
+
+        keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Search
+        ),
+
+        keyboardActions = KeyboardActions(
+            onSearch = { onButtonClick() }
+        ),
+
+        trailingIcon = {
+            IconButton(
+                onClick = onButtonClick,
+                enabled = !state.isLoading
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = "Search"
+                )
+            }
+        },
+
+        modifier = Modifier
+            .fillMaxWidth()
+    )
+}
+
+@Composable
+fun SearchResults(
+    state: SearchReducer.SearchViewState,
+    onCocktailClick: (String) -> Unit,
+) {
+    Text(
+        text = "By Name :",
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold
+    )
+    Spacer(modifier = Modifier.height(16.dp))
+    state.apiResult?.byName?.forEach { cocktail ->
+        Text(
+            text = cocktail.name,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onCocktailClick(cocktail.id) }
+        )
+    }
+    HorizontalDivider()
+    Text(
+        text = "By Ingredients :",
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold
+    )
+    Spacer(modifier = Modifier.height(16.dp))
+    state.apiResult?.byIngredient?.forEach { cocktail ->
+        Text(
+            text = cocktail.name,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onCocktailClick(cocktail.id) }
+        )
     }
 }
 
