@@ -45,12 +45,20 @@ fun BottomNavigationBar(navController: NavHostController) {
                 selected = selected,
                 onClick = {
                     if (!selected) {
-                        navController.navigate(item.route) {
-                            popUpTo(navController.graph.startDestinationId) {
-                                saveState = true
+                        val currentRoute = currentDestination?.route
+
+                        if (item is AppDestination.Search &&
+                            currentRoute?.startsWith(AppDestination.CocktailPage.route) == true
+                        ) {
+                            navController.popBackStack()
+                        } else {
+                            navController.navigate(item.route) {
+                                popUpTo(navController.graph.startDestinationId) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
                             }
-                            launchSingleTop = true
-                            restoreState = true
                         }
                     }
                 },
