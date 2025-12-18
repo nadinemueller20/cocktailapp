@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.draw.clip
 import coil.compose.AsyncImage
 import com.example.domain.model.Cocktail
+import androidx.compose.foundation.lazy.itemsIndexed
 
 @Composable
 fun SearchScreen(
@@ -108,10 +109,10 @@ fun SearchScreenContent(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                items(
+                itemsIndexed(
                     items = cocktailsByName,
-                    key = { cocktail -> cocktail.id }
-                ) { cocktail ->
+                    key = { index, cocktail -> "name-${cocktail.id}-$index" }
+                ) { _, cocktail ->
                     CocktailCard(
                         cocktail = cocktail,
                         modifier = Modifier
@@ -141,10 +142,10 @@ fun SearchScreenContent(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                items(
+                itemsIndexed(
                     items = cocktailsByIngredient,
-                    key = { cocktail -> cocktail.id }
-                ) { cocktail ->
+                    key = { index, cocktail -> "ingredient-${cocktail.id}-$index" }
+                ) { _, cocktail ->
                     CocktailCard(
                         cocktail = cocktail,
                         modifier = Modifier
