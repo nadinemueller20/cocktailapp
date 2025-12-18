@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -24,9 +25,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.presentation.ui.navigation.AppDestination
-import com.example.presentation.ui.theme.Blue539DF3
-import com.example.presentation.ui.theme.PoppinsFont
-import com.example.presentation.ui.theme.Gray484C52
 
 
 @Composable
@@ -75,7 +73,7 @@ fun BottomNavigationBar(navController: NavHostController) {
                             modifier = Modifier
                                 .size(40.dp)
                                 .background(
-                                    color = Blue539DF3,
+                                    color = MaterialTheme.colorScheme.primary,
                                     shape = CircleShape
                                 ),
                             contentAlignment = Alignment.Center
@@ -93,17 +91,17 @@ fun BottomNavigationBar(navController: NavHostController) {
                             is AppDestination.Search -> Icon(
                                 Icons.Default.Search,
                                 contentDescription = item.label,
-                                tint = Gray484C52
+                                tint = Color.Gray
                             )
                             is AppDestination.Home -> Icon(
                                 Icons.Default.Home,
                                 contentDescription = item.label,
-                                tint = Gray484C52
+                                tint = Color.Gray
                             )
                             is AppDestination.RandomGenerator -> Icon(
                                 Icons.Default.Refresh,
                                 contentDescription = item.label,
-                                tint = Gray484C52
+                                tint = Color.Gray
                             )
                             else -> {}
                         }
@@ -114,9 +112,9 @@ fun BottomNavigationBar(navController: NavHostController) {
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         val textColor = if (selected) {
-                            Blue539DF3
+                            MaterialTheme.colorScheme.primary
                         } else {
-                            Gray484C52
+                            Color.Gray
                         }
 
                         val displayLabel = when (item) {
@@ -126,10 +124,7 @@ fun BottomNavigationBar(navController: NavHostController) {
 
                         Text(
                             text = displayLabel,
-                            color = textColor,
-                            style = androidx.compose.material3.MaterialTheme.typography.labelSmall.copy(
-                                fontFamily = PoppinsFont
-                            )
+                            color = textColor
                         )
                     }
                 },
