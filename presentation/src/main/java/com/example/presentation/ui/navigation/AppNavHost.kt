@@ -53,7 +53,8 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier) {
             CocktailPageScreen(
                 modifier = modifier,
                 viewModel = viewModel,
-                cocktailId = cocktailId
+                cocktailId = cocktailId,
+                navController = navController
             )
         }
     }
