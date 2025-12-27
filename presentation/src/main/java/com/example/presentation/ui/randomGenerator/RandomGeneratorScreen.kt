@@ -1,5 +1,6 @@
 package com.example.presentation.ui.randomGenerator
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -19,13 +20,16 @@ import com.example.presentation.ui.theme.CocktailRecipesTheme
 
 @Composable
 fun RandomGeneratorScreen(modifier: Modifier = Modifier,
-               viewModel: RandomGeneratorViewModel = hiltViewModel()) {
+                          viewModel: RandomGeneratorViewModel = hiltViewModel(),
+                          onCocktailClick: (String) -> Unit
+) {
 
     val state by viewModel.state.collectAsState()
 
     RandomGeneratorScreenContent(
         state = state,
         onButtonClick = viewModel::onButtonClick,
+        onCocktailClick = onCocktailClick,
         modifier = modifier.padding(64.dp)
     )
 
@@ -35,6 +39,7 @@ fun RandomGeneratorScreen(modifier: Modifier = Modifier,
 fun RandomGeneratorScreenContent(
     state: RandomGeneratorReducer.RandomGeneratorViewState,
     onButtonClick: () -> Unit,
+    onCocktailClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -48,9 +53,11 @@ fun RandomGeneratorScreenContent(
         Spacer(modifier = Modifier.height(64.dp))
         if (state.isLoading) {
             CircularProgressIndicator()
-        } else {
-            Text(text = state.apiResult)
-            AsyncImage(model = state.imageURL, contentDescription = "")
+        } else if (state.error != null) {
+            Text(text = state.error)
+        } else if (state.apiResult != null) {
+            Text(text = state.apiResult.name)
+            AsyncImage(model = state.apiResult.imageUrl, contentDescription = "", modifier = Modifier.clickable{ onCocktailClick(state.apiResult.id) })
         }
     }
 }

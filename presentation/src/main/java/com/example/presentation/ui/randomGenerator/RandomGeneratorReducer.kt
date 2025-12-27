@@ -1,8 +1,8 @@
 package com.example.presentation.ui.randomGenerator
 
 import androidx.compose.runtime.Immutable
+import com.example.domain.model.Cocktail
 import com.example.presentation.ui.base.Reducer
-import com.example.presentation.ui.cocktailPage.CocktailPageReducer.CocktailPageViewEvent
 import javax.inject.Inject
 
 class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorReducer.RandomGeneratorViewState, RandomGeneratorReducer.RandomGeneratorViewEvent, RandomGeneratorReducer.RandomGeneratorViewEffect> {
@@ -10,8 +10,8 @@ class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorRedu
     @Immutable
     sealed class RandomGeneratorViewEvent : Reducer.ViewEvent {
         data class UpdateLoading(val isLoading: Boolean) : RandomGeneratorViewEvent()
-        data class UpdateResult(val result: String) : RandomGeneratorViewEvent()
-        data class UpdateImage(val imageURL: String) : RandomGeneratorViewEvent()
+        data class UpdateResult(val result: Cocktail?) : RandomGeneratorViewEvent()
+        data class UpdateError(val error: String) : RandomGeneratorViewEvent()
     }
 
     @Immutable
@@ -22,14 +22,14 @@ class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorRedu
     @Immutable
     data class RandomGeneratorViewState(
         val isLoading: Boolean,
-        val apiResult: String,
-        val imageURL: String
+        val apiResult: Cocktail?,
+        val error: String?
     ) : Reducer.ViewState {
         companion object {
             fun initial() = RandomGeneratorViewState(
                 isLoading = false,
-                apiResult = "",
-                imageURL = ""
+                apiResult = null,
+                error = null
             )
         }
     }
@@ -46,8 +46,9 @@ class RandomGeneratorReducer @Inject constructor() : Reducer<RandomGeneratorRedu
                 isLoading = false,
                 apiResult = event.result
             ) to null
-            is RandomGeneratorViewEvent.UpdateImage -> previousState.copy(
-                imageURL = event.imageURL
+            is RandomGeneratorViewEvent.UpdateError -> previousState.copy(
+                isLoading = false,
+                error = event.error
             ) to null
         }
     }

@@ -25,10 +25,9 @@ class RandomGeneratorViewModel @Inject constructor(
 
             try {
                 val result = useCase()
-                sendEvent(event = RandomGeneratorReducer.RandomGeneratorViewEvent.UpdateResult(result = "- ${result.name} (${result.id})"))
-                sendEvent(event = RandomGeneratorReducer.RandomGeneratorViewEvent.UpdateImage(imageURL = result.imageUrl))
+                sendEvent(event = RandomGeneratorReducer.RandomGeneratorViewEvent.UpdateResult(result = result))
             } catch (e: Exception) {
-                sendEvent(event = RandomGeneratorReducer.RandomGeneratorViewEvent.UpdateResult("Error : ${e.message}"))
+                sendEvent(event = RandomGeneratorReducer.RandomGeneratorViewEvent.UpdateError("Error : ${e.message}"))
             }
 
         }
