@@ -17,8 +17,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -65,9 +69,13 @@ fun RandomGeneratorScreenContent(
             } else if (state.error != null) {
                 Text(text = state.error)
             } else if (state.apiResult != null) {
+                var isImageReady by remember { mutableStateOf(false) }
+
                 CocktailCard(
                     cocktail = state.apiResult,
-                    onCocktailClick = onCocktailClick
+                    onCocktailClick = onCocktailClick,
+                    onImageLoaded = { isImageReady = true },
+                    modifier = Modifier.alpha(if (isImageReady) 1f else 0f)
                 )
             }
         }
@@ -93,6 +101,7 @@ fun RandomGeneratorScreenContent(
 fun CocktailCard(
     cocktail: Cocktail,
     onCocktailClick: (String) -> Unit,
+    onImageLoaded: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -114,6 +123,8 @@ fun CocktailCard(
             AsyncImage(
                 model = cocktail.imageUrl,
                 contentDescription = cocktail.name,
+                onSuccess = { onImageLoaded() },
+                onError = { onImageLoaded() },
                 modifier = Modifier
                     .clip(RoundedCornerShape(40.dp))
                     .clickable{ onCocktailClick(cocktail.id) }
