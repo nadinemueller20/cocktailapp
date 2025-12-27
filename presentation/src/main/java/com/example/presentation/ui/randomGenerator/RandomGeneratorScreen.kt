@@ -44,7 +44,7 @@ fun RandomGeneratorScreen(modifier: Modifier = Modifier,
         state = state,
         onButtonClick = viewModel::onButtonClick,
         onCocktailClick = onCocktailClick,
-        modifier = modifier.padding(start = 56.dp, end = 56.dp, top = 120.dp, bottom = 120.dp)
+        modifier = modifier.padding(32.dp)
     )
 
 }
@@ -57,17 +57,54 @@ fun RandomGeneratorScreenContent(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.Start
     ){
+        Header()
+        GeneratorMainContent(
+            state = state,
+            onButtonClick = onButtonClick,
+            onCocktailClick = onCocktailClick,
+            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 56.dp, bottom = 56.dp)
+        )
+    }
+}
+
+@Composable
+fun Header(
+    modifier: Modifier = Modifier
+) {
+    Text(
+        text = "Random cocktail generator",
+        style = MaterialTheme.typography.headlineLarge,
+        modifier = modifier.padding(bottom = 20.dp)
+    )
+}
+
+@Composable
+fun GeneratorMainContent(
+    state: RandomGeneratorReducer.RandomGeneratorViewState,
+    onButtonClick: () -> Unit,
+    onCocktailClick: (String) -> Unit,
+
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Box(
             modifier = Modifier.weight(1F)
         ) {
+            // Loading view
             if (state.isLoading) {
                 CircularProgressIndicator()
+
+                // Error view
             } else if (state.error != null) {
                 Text(text = state.error)
+
+                // Cocktail view
             } else if (state.apiResult != null) {
                 var isImageReady by remember { mutableStateOf(false) }
 
@@ -80,20 +117,7 @@ fun RandomGeneratorScreenContent(
             }
         }
 
-        Button(
-            onClick = onButtonClick,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondary,
-                contentColor = MaterialTheme.colorScheme.onSecondary
-            ),
-            modifier = Modifier
-                .padding(start = 32.dp, end = 32.dp)
-        ) {
-            Text(
-                text = "Click to get a random cocktail !",
-                textAlign = TextAlign.Center
-            )
-        }
+        GetRandomCocktailButton(onButtonClick = onButtonClick)
     }
 }
 
@@ -130,6 +154,27 @@ fun CocktailCard(
                     .clickable{ onCocktailClick(cocktail.id) }
             )
         }
+    }
+}
+
+@Composable
+fun GetRandomCocktailButton(
+    onButtonClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onButtonClick,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary
+        ),
+        modifier = Modifier
+            .padding(start = 32.dp, end = 32.dp)
+    ) {
+        Text(
+            text = "Click here to get a random cocktail !",
+            textAlign = TextAlign.Center
+        )
     }
 }
 
