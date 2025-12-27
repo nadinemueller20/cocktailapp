@@ -38,7 +38,13 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier) {
         }
         composable(AppDestination.RandomGenerator.route) { backStackEntry ->
             val viewModel: RandomGeneratorViewModel = hiltViewModel(backStackEntry)
-            RandomGeneratorScreen(modifier, viewModel = viewModel)
+            RandomGeneratorScreen(
+                modifier,
+                viewModel = viewModel,
+                onCocktailClick = { cocktailId ->
+                    navController.navigate("${AppDestination.CocktailPage.route}/$cocktailId")
+                }
+            )
         }
         composable(
             route = "${AppDestination.CocktailPage.route}/{cocktailId}",

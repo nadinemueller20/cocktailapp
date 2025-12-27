@@ -3,6 +3,7 @@ package com.example.presentation.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -32,9 +33,9 @@ fun BottomNavigationBar(navController: NavHostController) {
     val currentDestination = navController.currentBackStackEntryAsState().value?.destination
 
     NavigationBar(
-        containerColor = Color(0xFFFFFFFF),
-        contentColor = Color.Black,
-        tonalElevation = 4.dp
+        modifier = Modifier
+            .background(color = MaterialTheme.colorScheme.surfaceContainer)
+            .padding(top = 12.dp)
     ) {
         AppDestination.items.forEach { item ->
             val selected = currentDestination?.route == item.route
@@ -62,7 +63,7 @@ fun BottomNavigationBar(navController: NavHostController) {
                 },
                 icon = {
                     if (selected) {
-                        // Active item: White icon on blue circular background
+                        // Active item: White icon on purple circular background
                         val iconVector = when (item) {
                             is AppDestination.Search -> Icons.Default.Search
                             is AppDestination.Home -> Icons.Default.Home
