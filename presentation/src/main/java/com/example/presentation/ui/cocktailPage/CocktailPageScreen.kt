@@ -1,5 +1,7 @@
 package com.example.presentation.ui.cocktailPage
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,10 +9,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -29,12 +36,15 @@ import com.example.presentation.ui.theme.CocktailRecipesTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
+import androidx.navigation.NavHostController
+import com.example.presentation.ui.theme.Gray484C52
 
 @Composable
 fun CocktailPageScreen(
     modifier: Modifier = Modifier,
     viewModel: CocktailPageViewModel = hiltViewModel(),
-    cocktailId: String
+    cocktailId: String,
+    navController: NavHostController? = null
 ) {
 
     val state by viewModel.state.collectAsState()
@@ -45,6 +55,7 @@ fun CocktailPageScreen(
 
     CocktailPageContent(
         state = state,
+        navController = navController,
         modifier = modifier
     )
 
@@ -53,9 +64,9 @@ fun CocktailPageScreen(
 @Composable
 fun CocktailPageContent(
     state: CocktailPageReducer.CocktailPageViewState,
+    navController: NavHostController? = null,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
         when {
             state.isLoading -> {
                 LoadingView()
@@ -68,18 +79,33 @@ fun CocktailPageContent(
             state.apiResult != null -> {
                 var isImageReady by remember { mutableStateOf(false) }
 
-                CocktailDetailsView(
-                    cocktail = state.apiResult,
-                    onImageLoaded = { isImageReady = true },
-                    modifier = Modifier.alpha(if (isImageReady) 1f else 0f)
-                )
+                Column(modifier = modifier.fillMaxSize()) {
+                    navController?.let {
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                        ) {
+                            ReturnButton(onClick = { navController.popBackStack() }
+                            )
+                        }
+                    }
+                    CocktailDetailsView(
+                        cocktail = state.apiResult,
+                        onImageLoaded = { isImageReady = true },
+                        modifier = Modifier.alpha(if (isImageReady) 1f else 0f)
+                    )
 
-                if (!isImageReady) {
-                    LoadingView()
+                    if (!isImageReady) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
                 }
             }
         }
-    }
 }
 
 @Composable
@@ -183,6 +209,16 @@ fun InstructionsSection(instructions: String, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyLarge
         )
     }
+}
+
+@Composable
+fun ReturnButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = "Back",
+            tint = Gray484C52,
+            modifier = modifier.clickable(onClick = onClick).padding(8.dp)
+        )
 }
 
 @Preview
