@@ -15,6 +15,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -94,19 +95,30 @@ fun GeneratorMainContent(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
+            contentAlignment = Alignment.Center,
             modifier = Modifier.weight(1F)
         ) {
+            var isImageReady by remember { mutableStateOf(false) }
+
+            // Reset isImageReady every time a new search is launched
+            LaunchedEffect(state.isLoading) {
+                if (state.isLoading) {
+                    isImageReady = false
+                }
+            }
+
             // Loading view
-            if (state.isLoading) {
+            if (state.isLoading || (state.apiResult != null && !isImageReady)) {
                 CircularProgressIndicator()
+            }
 
-                // Error view
-            } else if (state.error != null) {
+            // Error view
+            if (state.error != null) {
                 Text(text = state.error)
+            }
 
-                // Cocktail view
-            } else if (state.apiResult != null) {
-                var isImageReady by remember { mutableStateOf(false) }
+            // Cocktail view
+            if (state.apiResult != null) {
 
                 CocktailCard(
                     cocktail = state.apiResult,
@@ -151,7 +163,7 @@ fun CocktailCard(
                 onError = { onImageLoaded() },
                 modifier = Modifier
                     .clip(RoundedCornerShape(40.dp))
-                    .clickable{ onCocktailClick(cocktail.id) }
+                    .clickable { onCocktailClick(cocktail.id) }
             )
         }
     }
