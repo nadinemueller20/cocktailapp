@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,7 +67,7 @@ fun RandomGeneratorScreenContent(
             state = state,
             onButtonClick = onButtonClick,
             onCocktailClick = onCocktailClick,
-            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 56.dp, bottom = 56.dp)
+            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 52.dp, bottom = 40.dp)
         )
     }
 }
@@ -80,6 +81,7 @@ fun Header(
         style = MaterialTheme.typography.headlineLarge,
         modifier = modifier.padding(bottom = 20.dp)
     )
+    HorizontalDivider()
 }
 
 @Composable

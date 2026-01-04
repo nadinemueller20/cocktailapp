@@ -82,7 +82,7 @@ fun BottomNavigationBar(navController: NavHostController) {
                             Icon(
                                 imageVector = iconVector,
                                 contentDescription = item.label,
-                                tint = Color.White,
+                                tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
