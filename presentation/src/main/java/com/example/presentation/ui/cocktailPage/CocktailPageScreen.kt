@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -33,7 +34,9 @@ import com.example.domain.model.Cocktail
 import com.example.presentation.ui.theme.CocktailRecipesTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation.NavHostController
 
 @Composable
@@ -154,10 +157,22 @@ fun CocktailDetailsView(cocktail: Cocktail, onImageLoaded: () -> Unit, modifier:
 fun CocktailHeader(name: String, imageUrl: String, onImageLoaded: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = name, style = MaterialTheme.typography.displaySmall)
-        AsyncImage(model = imageUrl, contentDescription = name, onSuccess = { onImageLoaded() }, onError = { onImageLoaded() })
+        Text(
+            text = name,
+            style = MaterialTheme.typography.displaySmall,
+            textAlign = TextAlign.Center
+        )
+        AsyncImage(
+            model = imageUrl,
+            contentDescription = name,
+            onSuccess = { onImageLoaded() },
+            onError = { onImageLoaded() },
+            modifier = Modifier
+                .clip(RoundedCornerShape(40.dp))
+        )
     }
 }
 
