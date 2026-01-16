@@ -16,7 +16,7 @@ You can eather search for specific cocktails by name or ingredient. Or you get i
 
 <h2>App Screenshots:</h2>
 
-<p align="center">
+
 <h4>Home Screen</h4>
 <img src="https://github.com/nadinemueller20/cocktailapp/blob/main/Screenshots/WhatsApp%20Image%202026-01-16%20at%2017.57.42.jpeg" height="20%" width="20%" alt="home"/>
 <h4>Search Screen</h4>
@@ -27,5 +27,6 @@ You can eather search for specific cocktails by name or ingredient. Or you get i
 <img src="https://github.com/nadinemueller20/cocktailapp/blob/main/Screenshots/WhatsApp%20Image%202026-01-16%20at%2017.57.42%20(6).jpeg" height="20%" width="20%" alt="recipe"/>
 <h4>Random Cocktail Generator</h4>
 <img src="https://github.com/nadinemueller20/cocktailapp/blob/main/Screenshots/WhatsApp%20Image%202026-01-16%20at%2017.57.42%20(4).jpeg" height="20%" width="20%" alt="charakters2"/>
+
 
 
